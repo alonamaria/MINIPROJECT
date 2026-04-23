@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Smart Plan</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: linear-gradient(to right, #667eea, #764ba2);
+        }
+
+        h2 {
+            text-align: center;
+            color: white;
+            margin-top: 20px;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            margin: 15px;
+            border-radius: 12px;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .flex {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+
+        .small-card {
+            width: 30%;
+            text-align: center;
+        }
+
+        .day-card {
+            width: 30%;
+        }
+
+        h3 {
+            margin-bottom: 10px;
+        }
+
+        select, input {
+            padding: 8px;
+            margin: 5px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #5a67d8;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #434190;
+        }
+
+        .top-btn {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .top-btn a {
+            text-decoration: none;
+            background: #1976d2;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 6px;
+        }
+
+        .top-btn a:hover {
+            background: #0d47a1;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>✨ Your Personalized Health Plan ✨</h2>
+
+<div class="top-btn">
+    <a href="/bmi">⬅ Back</a>
+</div>
+
+<div class="container">
+
+    <!-- TOP INFO -->
+    <div class="flex">
+        <div class="card small-card">
+            <p>⚖️ Ideal Weight Range</p>
+            <h3>
+                {% if ideal_min %}
+                    {{ ideal_min }} kg - {{ ideal_max }} kg
+                {% else %}
+                    Not Available
+                {% endif %}
+            </h3>
+        </div>
+
+        <div class="card small-card">
+            <p>🔥 Ideal BMR</p>
+            <h3>{{ ideal_bmr if ideal_bmr else "Not Available" }}</h3>
+        </div>
+
+        <div class="card small-card">
+            <p>📊 Ideal BMI</p>
+            <h3>{{ ideal_bmi if ideal_bmi else "Not Available" }}</h3>
+        </div>
+    </div>
+
+    <!-- GOAL + PREFERENCES -->
+    <div class="card">
+        <h3>🎯 Set Your Goal</h3>
+
+        <form method="POST">
+
+            Target Weight:
+            <input type="number" name="target" required>
+
+            Weeks:
+            <input type="number" name="weeks" required>
+
+            <br><br>
+
+            Diet Preference:
+            <select name="diet">
+                <option>Veg</option>
+                <option>Non-Veg</option>
+            </select>
+
+            Workout Type:
+            <select name="workout">
+                <option>Gym</option>
+                <option>Home</option>
+                <option>Walking</option>
+
+            </select>
+
+            <br><br>
+
+            <button type="submit">Generate Plan</button>
+        </form>
+    </div>
+
+    <!-- GOAL SUMMARY -->
+    {% if plan %}
+    <div class="card">
+        <h3>📌 Your Goal Summary</h3>
+        <p>🎯 Target Weight: {{ request.form.target }} kg</p>
+        <p>⏳ Duration: {{ request.form.weeks }} weeks</p>
+        <p>🥗 Diet: {{ request.form.diet }}</p>
+        <p>🏋️ Workout: {{ request.form.workout }}</p>
+    </div>
+    {% endif %}
+
+    <!-- WEEKLY PLAN -->
+    {% if plan %}
+    <div class="card">
+        <h3>📅 Weekly Plan</h3>
+
+        <div class="flex">
+            {% for day, d in plan.items() %}
+            <div class="card day-card">
+                <b>{{ day }}</b>
+                <p>🍳 {{ d["Breakfast"] }}</p>
+                <p>🍛 {{ d["Lunch"] }}</p>
+                <p>🌙 {{ d["Dinner"] }}</p>
+                <p>🏃 {{ d["Workout"] }}</p>
+                <input type="checkbox"> Done
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

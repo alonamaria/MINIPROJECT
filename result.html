@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result | Smart Health</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: url("{{ url_for('static', filename='images/result.jpg') }}") no-repeat center center fixed;
+            background-size: cover;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .result-box {
+            background: rgba(255, 255, 255, 0.88);
+            padding: 25px;
+            width: 360px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .normal, .underweight, .overweight, .obese {
+            color: #0d47a1;
+            font-weight: bold;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 18px;
+            background: #388e3c;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .plan-btn {
+            background: #5a67d8;
+            margin-top: 10px;
+        }
+
+        .plan-btn:hover {
+            background: #434190;
+        }
+    </style>
+</head>
+<body>
+<div class="result-box">
+    <h2>Your Health Result</h2>
+    <p><strong>BMI:</strong> {{ bmi }}</p>
+    <p><strong>Category:</strong> {{ category }}</p>
+    <p><strong>BMR:</strong> {{ bmr }} calories/day</p>
+
+    {% if category == "Normal" %}
+        <p class="normal">Your BMI is normal. Maintain your lifestyle.</p>
+    {% elif category == "Underweight" %}
+        <p class="underweight">You are underweight. Improve nutrition.</p>
+    {% elif category == "Overweight" %}
+        <p class="overweight">You are overweight. Exercise regularly.</p>
+    {% else %}
+        <p class="obese">Consult a healthcare professional.</p>
+    {% endif %}
+
+    <!-- SAVE RECORD -->
+    <form method="POST" action="{{ url_for('save') }}">
+        <input type="hidden" name="bmi" value="{{ bmi }}">
+        <input type="hidden" name="bmr" value="{{ bmr }}">
+        <input type="hidden" name="category" value="{{ category }}">
+        <input type="hidden" name="weight" value="{{ weight }}">
+        <button type="submit">Save Record</button>
+    </form>
+
+    <!-- GENERATE IDEAL HEALTH PLAN -->
+    <form action="{{ url_for('plan') }}" method="get">
+        <input type="hidden" name="height" value="{{ height }}">
+        <input type="hidden" name="age" value="{{ age }}">
+        <input type="hidden" name="gender" value="{{ gender }}">
+        <button type="submit" class="plan-btn">Generate Ideal Health Plan</button>
+    </form>
+
+</div>
+</body>
+</html>
